@@ -1,0 +1,10 @@
+name: distributed_ml_hol
+channels:
+  - snowflake
+dependencies:
+  - snowflake-ml-python
+  - xgboost
+  - matplotlib
+  - scikit-learn
+  - pandas
+  - numpy
