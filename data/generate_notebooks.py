@@ -679,8 +679,9 @@ def predict_store_sales(data_connector, model, context):
     results["PREDICTED_SALES"] = predictions
     results["PREDICTION_ERROR"] = predictions - y_true.values
 
-    results_df = context.session.create_dataframe(results)
-    results_df.write.mode("append").save_as_table("DIST_ML_HOL_DB.PREDICTIONS.STORE_PREDICTIONS")
+    with context.with_session() as session:
+        results_df = session.create_dataframe(results)
+        results_df.write.mode("append").save_as_table("DIST_ML_HOL_DB.PREDICTIONS.STORE_PREDICTIONS")
 
     metrics = {
         "store_id": store_id,
